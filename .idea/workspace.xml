@@ -5,8 +5,19 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ccd93290-2800-4144-92a7-1b3860051a81" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/run.bat" beforeDir="false" afterPath="$PROJECT_DIR$/run.bat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/bms/db/InventoryDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/bms/db/InventoryDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/bms/db/SaleDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/bms/db/SaleDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/bms/db/TransferDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/bms/db/TransferDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/bms/service/SaleService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/bms/service/SaleService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/bms/service/TransferService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/bms/service/TransferService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/bms/ui/panels/InventoryPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/bms/ui/panels/InventoryPanel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/bms/ui/panels/POSPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/bms/ui/panels/POSPanel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/bms/ui/panels/TransferPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/bms/ui/panels/TransferPanel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/bms/util/ConfigLoader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/bms/util/ConfigLoader.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -16,9 +27,21 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 7
-}]]></component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;sovanchhay-coder&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/sovanchhay-coder/Branch_managerment_system.git&quot;,
+    &quot;accountId&quot;: &quot;18f46257-1881-4b7c-9d56-8663a0c477e8&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7
+}</component>
   <component name="ProjectId" id="3GRUU315gyzzCPRE5PRbDQP8DFe" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -26,12 +49,16 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "Application.AppFrame.executor": "Run",
+    "Batch.run-tests.executor": "Run",
+    "Batch.run.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "appmod/java-upgrade-20260713124025",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "D:/Year_2_s2/JavaSwing_Y2_S2/BMS_project",

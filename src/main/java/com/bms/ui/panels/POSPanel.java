@@ -145,6 +145,10 @@ public class POSPanel extends BasePanel {
             showError(this, "Select a product from search results.");
             return;
         }
+        if (storeWarehouseId <= 0) {
+            showError(this, "Store warehouse is not resolved yet. Please wait and try again.");
+            return;
+        }
         String input = JOptionPane.showInputDialog(this, "Quantity for " + p.getProductName() + ":", "1");
         if (input == null) return;
         int qty;

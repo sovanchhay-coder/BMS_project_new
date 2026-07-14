@@ -132,6 +132,10 @@ public class TransferPanel extends BasePanel {
             showError(this, "Select valid from/to warehouses, product and quantity.");
             return;
         }
+        if (from.getWarehouseId() == to.getWarehouseId()) {
+            showError(this, "Source and destination warehouses must be different.");
+            return;
+        }
         Transfer t = new Transfer();
         t.setFromWarehouseId(from.getWarehouseId());
         t.setToWarehouseId(to.getWarehouseId());

@@ -55,11 +55,11 @@ public class SaleService {
                 sale.setUserId(seller.getUserId());
                 sale.setPaymentMethodId(paymentMethodId);
                 sale.setTotalAmount(total);
-                saleDAO.insert(sale);
+                saleDAO.insert(conn, sale);
 
                 for (SaleItem item : cart) {
                     item.setSaleId(sale.getSaleId());
-                    saleDAO.insertItem(item);
+                    saleDAO.insertItem(conn, item);
                     inventoryDAO.adjustQuantity(conn, item.getProductId(), storeWarehouseId, -item.getQuantity());
                     auditService.log(seller.getUserId(), "SALE_DECREMENT", "inventory", null,
                             "Sold " + item.getQuantity() + " of product " + item.getProductId() +

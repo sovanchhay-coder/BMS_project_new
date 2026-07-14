@@ -66,9 +66,14 @@ public class SaleDAO {
     }
 
     public Sale insert(Sale sale) throws SQLException {
+        try (Connection conn = DBConnection.getConnection()) {
+            return insert(conn, sale);
+        }
+    }
+
+    public Sale insert(Connection conn, Sale sale) throws SQLException {
         String sql = "INSERT INTO sales (user_id, payment_method_id, total_amount) VALUES (?,?,?)";
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setInt(1, sale.getUserId());
             ps.setInt(2, sale.getPaymentMethodId());
             ps.setBigDecimal(3, sale.getTotalAmount());
@@ -83,9 +88,14 @@ public class SaleDAO {
     }
 
     public void insertItem(SaleItem item) throws SQLException {
+        try (Connection conn = DBConnection.getConnection()) {
+            insertItem(conn, item);
+        }
+    }
+
+    public void insertItem(Connection conn, SaleItem item) throws SQLException {
         String sql = "INSERT INTO sale_items (sale_id, product_id, quantity, unit_price, subtotal) VALUES (?,?,?,?,?)";
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, item.getSaleId());
             ps.setInt(2, item.getProductId());
             ps.setInt(3, item.getQuantity());

@@ -54,9 +54,14 @@ public class TransferDAO {
     }
 
     public void approve(int transferId, int approvedByUserId) throws SQLException {
+        try (Connection conn = DBConnection.getConnection()) {
+            approve(conn, transferId, approvedByUserId);
+        }
+    }
+
+    public void approve(Connection conn, int transferId, int approvedByUserId) throws SQLException {
         String sql = "UPDATE transfers SET approved_by = ? WHERE transfer_id = ? AND approved_by IS NULL";
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, approvedByUserId);
             ps.setInt(2, transferId);
             ps.executeUpdate();

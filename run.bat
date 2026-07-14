@@ -36,7 +36,12 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo Running %MAIN_CLASS%...
+echo Running application...
 java -cp "%CP%" %MAIN_CLASS%
+if errorlevel 1 (
+    echo Application exited with an error.
+    pause
+    exit /b 1
+)
 
 endlocal

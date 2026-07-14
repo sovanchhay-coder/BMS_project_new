@@ -14,6 +14,8 @@ public class ConfigLoader {
 
     public ConfigLoader() {
         props = new Properties();
+
+        // Load external file first, then classpath fallback.
         Path external = Paths.get(CONFIG_FILE);
         try (InputStream in = Files.exists(external)
                 ? new FileInputStream(external.toFile())
@@ -23,6 +25,13 @@ public class ConfigLoader {
             }
         } catch (IOException e) {
             System.err.println("Could not load config.properties: " + e.getMessage());
+        }
+
+        // System properties take highest precedence (useful for tests).
+        for (String key : System.getProperties().stringPropertyNames()) {
+            if (key.startsWith("db.")) {
+                props.setProperty(key, System.getProperty(key));
+            }
         }
     }
 
@@ -39,6 +48,6 @@ public class ConfigLoader {
     }
 
     public String getDbPassword() {
-        return props.getProperty("db.password", "Chhay120607");
+        return props.getProperty("db.password", "");
     }
 }

@@ -29,6 +29,12 @@ public class TransferService {
     }
 
     public Transfer create(User actor, Transfer t) throws SQLException {
+        if (t.getFromWarehouseId() == t.getToWarehouseId()) {
+            throw new IllegalArgumentException("Source and destination warehouses must be different.");
+        }
+        if (t.getQuantity() <= 0) {
+            throw new IllegalArgumentException("Transfer quantity must be positive.");
+        }
         t.setApprovedBy(null);
         Transfer created = transferDAO.insert(t);
         auditService.log(actor.getUserId(), "CREATE", "transfers", created.getTransferId(),
@@ -45,13 +51,19 @@ public class TransferService {
             throw new IllegalStateException("Transfer already approved.");
         }
 
+        int available = inventoryDAO.getQuantity(t.getProductId(), t.getFromWarehouseId());
+        if (available < t.getQuantity()) {
+            throw new SQLException("Insufficient stock at source warehouse (available: " + available +
+                    ", requested: " + t.getQuantity() + ")");
+        }
+
         try (Connection conn = DBConnection.getConnection()) {
             conn.setAutoCommit(false);
             try {
                 // Deduct from source and add to destination atomically.
                 inventoryDAO.adjustQuantity(conn, t.getProductId(), t.getFromWarehouseId(), -t.getQuantity());
                 inventoryDAO.adjustQuantity(conn, t.getProductId(), t.getToWarehouseId(), t.getQuantity());
-                transferDAO.approve(transferId, actor.getUserId());
+                transferDAO.approve(conn, transferId, actor.getUserId());
                 conn.commit();
             } catch (SQLException e) {
                 conn.rollback();

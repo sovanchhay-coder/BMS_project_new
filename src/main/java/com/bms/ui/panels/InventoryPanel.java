@@ -7,6 +7,7 @@ import com.bms.service.WarehouseService;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -77,7 +78,10 @@ public class InventoryPanel extends BasePanel {
             }
             return new Data(warehouses, products, inventory);
         }, data -> {
-            filterWarehouse.removeActionListener(filterWarehouse.getActionListeners()[0]);
+            ActionListener[] listeners = filterWarehouse.getActionListeners();
+            if (listeners.length > 0) {
+                filterWarehouse.removeActionListener(listeners[0]);
+            }
             filterWarehouse.removeAllItems();
             filterWarehouse.addItem(new Warehouse() {{ setWarehouseId(-1); setName("All"); }});
             for (Warehouse w : data.warehouses) filterWarehouse.addItem(w);

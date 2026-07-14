@@ -51,6 +51,7 @@ public class InventoryDAO {
 
     public int adjustQuantity(Connection conn, int productId, int warehouseId, int delta) throws SQLException {
         int current = 0;
+        boolean exists = false;
         String select = "SELECT inventory_id, quantity FROM inventory WHERE product_id = ? AND warehouse_id = ? FOR UPDATE";
         try (PreparedStatement ps = conn.prepareStatement(select)) {
             ps.setInt(1, productId);
@@ -58,6 +59,7 @@ public class InventoryDAO {
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     current = rs.getInt("quantity");
+                    exists = true;
                 }
             }
         }
@@ -67,20 +69,20 @@ public class InventoryDAO {
             throw new SQLException("Insufficient stock for product " + productId + " at warehouse " + warehouseId);
         }
 
-        if (current == 0) {
-            String insert = "INSERT INTO inventory (product_id, warehouse_id, quantity) VALUES (?,?,?)";
-            try (PreparedStatement ps = conn.prepareStatement(insert)) {
-                ps.setInt(1, productId);
-                ps.setInt(2, warehouseId);
-                ps.setInt(3, next);
-                ps.executeUpdate();
-            }
-        } else {
+        if (exists) {
             String update = "UPDATE inventory SET quantity = ? WHERE product_id = ? AND warehouse_id = ?";
             try (PreparedStatement ps = conn.prepareStatement(update)) {
                 ps.setInt(1, next);
                 ps.setInt(2, productId);
                 ps.setInt(3, warehouseId);
+                ps.executeUpdate();
+            }
+        } else {
+            String insert = "INSERT INTO inventory (product_id, warehouse_id, quantity) VALUES (?,?,?)";
+            try (PreparedStatement ps = conn.prepareStatement(insert)) {
+                ps.setInt(1, productId);
+                ps.setInt(2, warehouseId);
+                ps.setInt(3, next);
                 ps.executeUpdate();
             }
         }
